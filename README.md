@@ -106,6 +106,7 @@ Unified styling with:
 ### common.js
 
 Utility functions:
+- `isWebBluetoothSupported()` / `checkBrowserSupport()` - Web Bluetooth detection and warning banner
 - `setStatus()` - Update connection status indicator
 - `showError()` - Display error messages with auto-dismiss
 - `createLogger()` - Console-style logging to DOM
@@ -115,6 +116,7 @@ Utility functions:
 - `hexToRgb()` - Color conversion for LED control
 - `debounce()` / `throttle()` - Function rate limiting
 - `exportToCSV()` - Export data to CSV files
+- `generateExportFilename()` - Timestamped export filenames
 - `createAutoReconnect()` - Auto-reconnect on disconnect
 - `createDataPlayback()` - Data playback controls
 - `createKeyboardShortcuts()` / `createShortcutsHelp()` - Keyboard shortcut manager and help overlay
@@ -123,6 +125,13 @@ Utility functions:
 - `createPreferences()` - Persisted user preferences
 - `connectDevice()` / `disconnectDevice()` - Connection helpers
 - `escapeHtml()`, `clamp()`, `delay()` - Small general-purpose helpers
+
+Constants:
+- `READ_INTERVAL_MS` / `CHART_UPDATE_INTERVAL_MS` - Default intervals for reading data and updating charts
+- `ERROR_DISPLAY_DURATION_MS` - Default duration for error messages
+- `DEFAULT_SAMPLE_RATE_HZ` - Default recording sample rate
+- `MAX_CHART_POINTS` - Maximum number of data points kept in charts
+- `RECONNECT_MAX_ATTEMPTS` / `RECONNECT_BASE_DELAY_MS` - Auto-reconnect settings
 
 ### components.js
 
@@ -140,7 +149,6 @@ Reusable Web Components for consistent UI:
 Some examples use additional charting libraries loaded from CDN:
 - **Chart.js** - Time series and scatter plots
 - **Plotly.js** - 3D scatter plots
-- **expr-eval** - Safe equation evaluation
 
 ## Troubleshooting
 

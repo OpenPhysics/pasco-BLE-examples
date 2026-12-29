@@ -8,7 +8,7 @@ Detailed guide to the PASCO BLE examples and how to use the [pasco-ble](https://
 - [Example Descriptions](#example-descriptions)
 - [Using the Library](#using-the-library)
 - [Web Components](#web-components)
-- [Shared Helpers](#shared-helpers)
+- [Shared Helpers](#shared-helpers-examplescommonjs)
 - [Creating Your Own Examples](#creating-your-own-examples)
 
 ---
@@ -106,10 +106,10 @@ Serve the examples over HTTP (`npm run serve`) rather than double-clicking the `
 **Purpose**: Control the Code.Node's outputs (LED matrix, RGB LED, speaker).
 
 **Features**:
-- 5x5 LED matrix control with click-to-toggle
+- 5x5 LED matrix with preset icons and scrolling text
 - RGB LED color picker
 - Sound frequency control
-- Read onboard sensors (brightness, buttons)
+- Demo sequence and reset button
 
 **Hardware**: Code.Node
 
@@ -118,18 +118,21 @@ Serve the examples over HTTP (`npm run serve`) rather than double-clicking the `
 import { CodeNodeDevice, Icons } from 'pasco-ble';
 
 const device = new CodeNodeDevice();
-await device.connectById('481-782');
+const devices = await device.scan('//code.Node');
+await device.connect(devices[0]);
 
 // LED Matrix
-await device.setLedInArray(2, 2, 255);           // Single LED
 await device.showImageInArray(Icons.smile);      // Show icon
-await device.scrollTextInArray('HELLO');         // Scroll text
+await device.scrollTextInArray('PASCO', 150);    // Scroll text
 
 // RGB LED
 await device.setRgbLed(255, 0, 0);               // Red
 
 // Speaker
 await device.setSoundFrequency(440);             // 440 Hz tone
+
+// Reset all outputs
+await device.reset();
 ```
 
 ---
@@ -139,10 +142,11 @@ await device.setSoundFrequency(440);             // 440 Hz tone
 **Purpose**: Control the Control.Node's motors, servos, and outputs.
 
 **Features**:
-- Stepper motor control (speed, direction, position)
-- Servo control (standard and continuous)
+- Stepper motor control (continuous rotation and rotation through an angle)
+- Standard servo positioning (-90 to 90 degrees)
 - Speaker frequency control
-- Plugin sensor reading
+- Live readings of all available measurements
+- Reset button for all outputs
 
 **Hardware**: Control.Node
 
@@ -151,33 +155,41 @@ await device.setSoundFrequency(440);             // 440 Hz tone
 import { ControlNodeDevice } from 'pasco-ble';
 
 const device = new ControlNodeDevice();
-await device.connectById('664-591');
+const devices = await device.scan('//control.Node');
+await device.connect(devices[0]);
 
 // Stepper motors
-await device.rotateStepperContinuously('A', 360, 360);
+await device.rotateSteppersContinuously(180, 360, 180, 360);
 await device.stopSteppers(360, 360);
+await device.rotateStepperThrough('A', 360, 360, 360, true);
 
-// Servos
-await device.setServo(1, 'standard', 45);        // Standard: -90 to 90 degrees
-await device.setServo(2, 'continuous', 50);      // Continuous: -100 to 100 speed
+// Servos (standard: -90 to 90 degrees)
+await device.setServo(1, 'standard', 45);
+await device.setServo(2, 'standard', -45);
 
 // Speaker
 await device.setSoundFrequency(440);
+
+// Sensor readings
+const measurements = device.getMeasurementList();
+const data = await device.readDataList(measurements);
+
+// Reset all outputs
+await device.reset();
 ```
 
 ---
 
 ### sensor-xy-graph.html
 
-**Purpose**: Parametric X-Y plotting using Chart.js with custom equations.
+**Purpose**: Parametric X-Y plotting using Chart.js.
 
 **Features**:
 - Select X and Y axis measurements
-- Custom equation support using expr-eval
 - Real-time scatter plot
 - Data export
 
-**External Libraries**: Chart.js, expr-eval
+**External Libraries**: Chart.js
 
 ---
 

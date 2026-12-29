@@ -107,7 +107,6 @@ Examples use ES module imports via importmap to load `pasco-ble` from CDN:
 
 - **Chart.js** - For time-series and scatter plots
 - **Plotly.js** - For 3D visualizations
-- **expr-eval** - For safe equation evaluation
 
 ## Guidelines for AI Assistants
 
@@ -127,6 +126,8 @@ The GitHub Actions CI pipeline runs on PRs and pushes to main:
 2. **Validate** - Checks required files, HTML, and internal links
 3. **Accessibility** - Non-blocking pa11y audit
 4. **Deploy** - Deploys to GitHub Pages (main branch only)
+5. **Dependency Review** - Runs relay's shared dependency review check (pull requests only)
+6. **CodeQL** - Runs relay's shared CodeQL analysis
 
 ## Resources
 
