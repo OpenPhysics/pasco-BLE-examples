@@ -2,9 +2,9 @@
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Try%20Now-blue?style=for-the-badge&logo=github)](https://openphysics.github.io/pasco-BLE-examples/examples/)
 
-Browser examples demonstrating the [pasco-ble](https://www.npmjs.com/package/pasco-ble) library for PASCO wireless BLE sensors.
+Browser examples demonstrating the [@openphysics/pasco-ble](https://www.npmjs.com/package/@openphysics/pasco-ble) library for PASCO wireless BLE sensors.
 
-> **Note:** These examples use the `pasco-ble` npm package. For library documentation and API reference, see the [pasco-ble repository](https://github.com/OpenPhysics/pascoTS).
+> **Note:** These examples use the `@openphysics/pasco-ble` npm package. For library documentation and API reference, see the [@openphysics/pasco-ble repository](https://github.com/OpenPhysics/pascoTS).
 
 ## Quick Start for Developers
 
@@ -81,13 +81,13 @@ Examples use ES module imports via importmap:
 <script type="importmap">
 {
     "imports": {
-        "pasco-ble": "https://esm.sh/pasco-ble@0.3.70"
+        "@openphysics/pasco-ble": "https://esm.sh/@openphysics/pasco-ble@0.3.71"
     }
 }
 </script>
 
 <script type="module">
-    import { PASCOBLEDevice } from 'pasco-ble';
+    import { PASCOBLEDevice } from '@openphysics/pasco-ble';
     // ... your code
 </script>
 ```
@@ -165,9 +165,9 @@ Some examples use additional charting libraries loaded from CDN:
 
 ## Resources
 
-- **pasco-ble npm**: [npmjs.com/package/pasco-ble](https://www.npmjs.com/package/pasco-ble)
-- **pasco-ble source**: [github.com/OpenPhysics/pascoTS](https://github.com/OpenPhysics/pascoTS)
-- **CDN**: [esm.sh/pasco-ble@0.3.70](https://esm.sh/pasco-ble@0.3.70)
+- **@openphysics/pasco-ble npm**: [npmjs.com/package/@openphysics/pasco-ble](https://www.npmjs.com/package/@openphysics/pasco-ble)
+- **@openphysics/pasco-ble source**: [github.com/OpenPhysics/pascoTS](https://github.com/OpenPhysics/pascoTS)
+- **CDN**: [esm.sh/@openphysics/pasco-ble@0.3.71](https://esm.sh/@openphysics/pasco-ble@0.3.71)
 
 ## License
 

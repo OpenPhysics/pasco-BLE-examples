@@ -1,7 +1,7 @@
 {
   "name": "pasco-ble-examples",
   "version": "1.0.0",
-  "description": "Browser examples for the pasco-ble library - demonstrating PASCO wireless BLE sensors using Web Bluetooth",
+  "description": "Browser examples for the @openphysics/pasco-ble library - demonstrating PASCO wireless BLE sensors using Web Bluetooth",
   "type": "module",
   "engines": {
     "node": ">=26"
@@ -39,10 +39,10 @@
     "url": "git+https://github.com/OpenPhysics/pasco-BLE-examples.git"
   },
   "homepage": "https://github.com/OpenPhysics/pasco-BLE-examples#readme",
-  "dependencies": {
-    "pasco-ble": "^0.3.70"
-  },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12"
+  },
+  "dependencies": {
+    "@openphysics/pasco-ble": "^0.3.71"
   }
 }

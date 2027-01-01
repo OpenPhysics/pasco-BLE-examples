@@ -128,14 +128,14 @@
     <script type="importmap">
     {
         "imports": {
-            "pasco-ble": "https://esm.sh/pasco-ble@0.3.70",
+            "@openphysics/pasco-ble": "https://esm.sh/@openphysics/pasco-ble@0.3.71",
             "expr-eval": "https://esm.sh/expr-eval@2.0.2"
         }
     }
     </script>
 
     <script type="module">
-        import { ControlNodeDevice } from 'pasco-ble';
+        import { ControlNodeDevice } from '@openphysics/pasco-ble';
         import { formatNumber, setupDisconnectOnUnload } from './common.js';
         import './components.js';
 

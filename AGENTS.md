@@ -4,7 +4,7 @@ This file provides guidance for AI assistants working on the pasco-ble-examples 
 
 ## Project Overview
 
-This repository contains **browser examples** demonstrating how to use the [pasco-ble](https://www.npmjs.com/package/pasco-ble) npm package for PASCO wireless BLE sensors.
+This repository contains **browser examples** demonstrating how to use the [@openphysics/pasco-ble](https://www.npmjs.com/package/@openphysics/pasco-ble) npm package for PASCO wireless BLE sensors.
 
 **Important:** This is NOT the library source code. The library is maintained at [OpenPhysics/pascoTS](https://github.com/OpenPhysics/pascoTS). This repository only contains usage examples.
 
@@ -86,19 +86,19 @@ Always run `npm run check` before committing to ensure code passes CI.
 
 ### How Examples Load the Library
 
-Examples use ES module imports via importmap to load `pasco-ble` from CDN:
+Examples use ES module imports via importmap to load `@openphysics/pasco-ble` from CDN:
 
 ```html
 <script type="importmap">
 {
   "imports": {
-    "pasco-ble": "https://esm.sh/pasco-ble@0.3.70"
+    "@openphysics/pasco-ble": "https://esm.sh/@openphysics/pasco-ble@0.3.71"
   }
 }
 </script>
 
 <script type="module">
-  import { PASCOBLEDevice } from 'pasco-ble';
+  import { PASCOBLEDevice } from '@openphysics/pasco-ble';
   // Example code
 </script>
 ```
@@ -131,7 +131,7 @@ The GitHub Actions CI pipeline runs on PRs and pushes to main:
 
 ## Resources
 
-- **pasco-ble npm**: https://www.npmjs.com/package/pasco-ble
-- **pasco-ble source**: https://github.com/OpenPhysics/pascoTS
-- **CDN**: https://esm.sh/pasco-ble@0.3.70
+- **@openphysics/pasco-ble npm**: https://www.npmjs.com/package/@openphysics/pasco-ble
+- **@openphysics/pasco-ble source**: https://github.com/OpenPhysics/pascoTS
+- **CDN**: https://esm.sh/@openphysics/pasco-ble@0.3.71
 - **Biome docs**: https://biomejs.dev/

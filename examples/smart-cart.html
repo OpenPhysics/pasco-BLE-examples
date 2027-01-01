@@ -157,14 +157,14 @@
     <script type="importmap">
     {
         "imports": {
-            "pasco-ble": "https://esm.sh/pasco-ble@0.3.70",
+            "@openphysics/pasco-ble": "https://esm.sh/@openphysics/pasco-ble@0.3.71",
             "expr-eval": "https://esm.sh/expr-eval@2.0.2"
         }
     }
     </script>
 
     <script type="module">
-        import { PASCOBLEDevice } from 'pasco-ble';
+        import { PASCOBLEDevice } from '@openphysics/pasco-ble';
         import {
             setStatus as setStatusUtil,
             showError as showErrorUtil,
@@ -442,8 +442,7 @@
                 try {
                     data = await device.readDataList(request);
                 } catch (error) {
-                    // The page loads pasco-ble@0.3.70 from esm.sh. That build omits Velocity,
-                    // so a combined read throws. Position is still plotted.
+                    // If the combined read fails, fall back to Position alone so it is still plotted.
                     if (!request.includes('Velocity') || request.length === 1) throw error;
                     data = await device.readDataList(['Position']);
                 }

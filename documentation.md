@@ -1,6 +1,6 @@
 # Examples Documentation
 
-Detailed guide to the PASCO BLE examples and how to use the [pasco-ble](https://www.npmjs.com/package/pasco-ble) library in your own projects.
+Detailed guide to the PASCO BLE examples and how to use the [@openphysics/pasco-ble](https://www.npmjs.com/package/@openphysics/pasco-ble) library in your own projects.
 
 ## Contents
 
@@ -115,7 +115,7 @@ Serve the examples over HTTP (`npm run serve`) rather than double-clicking the `
 
 **Key APIs**:
 ```javascript
-import { CodeNodeDevice, Icons } from 'pasco-ble';
+import { CodeNodeDevice, Icons } from '@openphysics/pasco-ble';
 
 const device = new CodeNodeDevice();
 const devices = await device.scan('//code.Node');
@@ -152,7 +152,7 @@ await device.reset();
 
 **Key APIs**:
 ```javascript
-import { ControlNodeDevice } from 'pasco-ble';
+import { ControlNodeDevice } from '@openphysics/pasco-ble';
 
 const device = new ControlNodeDevice();
 const devices = await device.scan('//control.Node');
@@ -226,26 +226,26 @@ await device.reset();
 
 ### Loading via CDN
 
-The recommended way to use `pasco-ble` in browser examples:
+The recommended way to use `@openphysics/pasco-ble` in browser examples:
 
 ```html
 <script type="importmap">
 {
   "imports": {
-    "pasco-ble": "https://esm.sh/pasco-ble@0.3.70"
+    "@openphysics/pasco-ble": "https://esm.sh/@openphysics/pasco-ble@0.3.71"
   }
 }
 </script>
 
 <script type="module">
-  import { PASCOBLEDevice } from 'pasco-ble';
+  import { PASCOBLEDevice } from '@openphysics/pasco-ble';
   // Your code here
 </script>
 ```
 
 ### Available Exports
 
-See the [pascoTS README](https://github.com/OpenPhysics/pascoTS#readme) for the full `pasco-ble` API (devices, error classes, LED icons, browser-support helpers).
+See the [pascoTS README](https://github.com/OpenPhysics/pascoTS#readme) for the full `@openphysics/pasco-ble` API (devices, error classes, LED icons, browser-support helpers).
 
 ---
 
@@ -489,7 +489,7 @@ Accessibility conventions followed by all examples: semantic landmarks, a skip l
 
 ### Template
 
-Copy `examples/basic-usage.html` and adjust it; it is the smallest page that uses the web components, `common.js` and the `pasco-ble` import map.
+Copy `examples/basic-usage.html` and adjust it; it is the smallest page that uses the web components, `common.js` and the `@openphysics/pasco-ble` import map.
 
 ### Key Patterns
 
@@ -527,7 +527,7 @@ setupDisconnectOnUnload(() => device);
 
 ## Resources
 
-- **pasco-ble npm**: [npmjs.com/package/pasco-ble](https://www.npmjs.com/package/pasco-ble)
+- **@openphysics/pasco-ble npm**: [npmjs.com/package/@openphysics/pasco-ble](https://www.npmjs.com/package/@openphysics/pasco-ble)
 - **Library source**: [github.com/OpenPhysics/pascoTS](https://github.com/OpenPhysics/pascoTS)
 - **Web Bluetooth**: [MDN Docs](https://developer.mozilla.org/en-US/docs/Web/API/Web_Bluetooth_API)
 - **Chart.js**: [chartjs.org](https://www.chartjs.org/)
